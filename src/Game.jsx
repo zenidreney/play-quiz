@@ -1,7 +1,12 @@
-function Game() {
-    return <section>
-        I am Game
-    </section>
+function Game(props) {
+    
+    
+    
+    return (
+        <section className="game">
+            {props.questions}
+        </section>
+    )
 }
 
 export default Game

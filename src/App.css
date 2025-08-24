@@ -27,7 +27,8 @@ main {
 }
 
 
-.welcome {
+.welcome,
+.game {
     display: flex;
     flex-direction: column;
     justify-content: center;
