@@ -1,6 +1,8 @@
 import { useState } from "react";
+
 import Welcome from "./Welcome";
 import Game from "./Game";
+
 import { nanoid } from "nanoid";
 import he from "he";
 
@@ -19,7 +21,7 @@ function App() {
     getQuestions();
   }
 
-  /*Get Quesions Utility*/
+  /*Get Questions Utility*/
 
   function getQuestions() {
     fetch("https://opentdb.com/api.php?amount=5")
