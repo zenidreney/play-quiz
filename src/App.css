@@ -35,3 +35,9 @@ main {
     align-items: center;
     height: 100svh;
 }
+
+.question-container {
+    margin-block: 2em;
+    margin-inline: 1em;
+    z-index: 2;
+}
