@@ -33,11 +33,12 @@ function App() {
           const options = [qu.correct_answer, ...qu.incorrect_answers];
 
           const optionObjects = options.map((option) => {
-            return { id: nanoid(), text: he.decode(option), isCorrect: option === qu.correct_answer };
+            return { id: nanoid(), text: he.decode(option), isCorrect: option === qu.correct_answer, isChecked: false };
           });
-          //console.log(optionObjects);
           const shuffledOptionObjects = shuffle(optionObjects);
+
           //console.log(shuffledOptionObjects);
+
           return {
             id: nanoid(),
             question: he.decode(qu.question),
@@ -48,13 +49,21 @@ function App() {
       });
   }
 
+  function handleOptionBtn(e) {
+    console.log(e.target.id);
+  }
+
   /*App UI*/
 
   return (
     <main>
       <div className="blob top-blob"></div>
 
-      {!isGameOn ? <Welcome gameOn={startGame} /> : <Game questionsData={questionsData} />}
+      {!isGameOn ? (
+        <Welcome gameOn={startGame} />
+      ) : (
+        <Game questionsData={questionsData} handleOptionBtn={handleOptionBtn} />
+      )}
       <div className="blob bottom-blob"></div>
     </main>
   );

@@ -1,5 +1,5 @@
 function Game(props) {
-    //console.log(props);
+    //console.log(props)
 
     const questionsArray = props.questionsData;
 
@@ -13,7 +13,12 @@ function Game(props) {
                     {" "}
                     {qu.options.map((option) => {
                         return (
-                            <button className="option-btn" key={option.id}>
+                            <button 
+                                key={option.id}
+                                id={option.id}
+                                onClick={props.handleOptionBtn} 
+                                className="option-btn"
+                                >
                                 {option.text}
                             </button>
                         );
