@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import Welcome from "./Welcome";
 import Game from "./Game";
+import { shuffle } from "./utils";
 
 import { nanoid } from "nanoid";
 import he from "he";
@@ -27,16 +28,29 @@ function App() {
     fetch("https://opentdb.com/api.php?amount=5")
       .then((res) => res.json())
       .then((data) => {
-        //console.log(data, data.results[0].question);
+        //console.log(data);
 
         const questionsDataArray = data.results;
 
         const decodedQuestions = questionsDataArray.map((qu) => {
+          const options = [qu.correct_answer, ...qu.incorrect_answers];
+
+          //console.log(options)
+
+          const optionObjects = options.map((option) => {
+              return { id: nanoid(), text: option, isCorrect: option === qu.correct_answer };
+          });
+
+          //console.log(optionObjects);
+
+          const shuffledOptionObjects = shuffle(optionObjects);
+
+          //console.log(shuffledOptionObjects)
+
           return {
             id: nanoid(),
             question: he.decode(qu.question),
-            correct: qu.correct_answer,
-            incorrect: qu.incorrect_answers
+            options: shuffledOptionObjects
           };
         });
         setQuestionsData(decodedQuestions);

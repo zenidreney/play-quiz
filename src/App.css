@@ -33,11 +33,18 @@ main {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: flex-start;
     height: 100svh;
     max-width: 500px;
     margin: 0 auto;
     /*max-width: 400px;*/
+}
+
+.welcome {
+    align-items: center;
+}
+
+.game {
+    align-items: flex-start;
 }
 
 .question-container {

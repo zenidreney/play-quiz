@@ -3,16 +3,15 @@ function Game(props) {
 
     const questionsArray = props.questionsData;
 
-    const questionElements = questionsArray.map((question) => {
-        
+    const questionElements = questionsArray.map((qu) => {
         //console.log(question)
-        const options = [...question.incorrect, question.correct]
-        
 
         return (
-            <div key={question.id} className="question-container">
-                <p>{question.question}</p>
-                <p>{options} </p>
+            <div key={qu.id} className="question-container">
+                <p>{qu.question}</p>
+                {qu.options.map((option) => {
+                    return <button key={option.id}>{option.text}</button>;
+                })}
             </div>
         );
     });
