@@ -9,9 +9,16 @@ function Game(props) {
         return (
             <div key={qu.id} className="question-container">
                 <p>{qu.question}</p>
-                {qu.options.map((option) => {
-                    return <button key={option.id}>{option.text}</button>;
-                })}
+                <div className="option-btn-container">
+                    {" "}
+                    {qu.options.map((option) => {
+                        return (
+                            <button className="option-btn" key={option.id}>
+                                {option.text}
+                            </button>
+                        );
+                    })}
+                </div>
             </div>
         );
     });
