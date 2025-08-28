@@ -87,3 +87,9 @@ main {
     padding: 4px 16px;
     background-color: #f5f7fb;
 }
+
+.checked.checked {
+    background-color: #D6DBF5;
+    border: none;
+    opacity: 1;
+}

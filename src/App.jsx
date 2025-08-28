@@ -50,34 +50,33 @@ function App() {
   }
 
   function handleOptionBtn(e) {
-    const clickedQuestion = questionsData.find(qu => {
-      return qu.options.some(option => option.id === e.target.id)
-    })
-    const clickedOption = clickedQuestion.options.find(option => option.id === e.target.id)
-    
+    const clickedQuestion = questionsData.find((qu) => {
+      return qu.options.some((option) => option.id === e.target.id);
+    });
+    const clickedOption = clickedQuestion.options.find((option) => option.id === e.target.id);
+
     //console.log(e.target.id, clickedQuestion.id, clickedOption.id)
-    
-    setQuestionsData(prev => {
-      const newQuestions = prev.map(qu => {
+
+    setQuestionsData((prev) => {
+      const newQuestionsData = prev.map((qu) => {
         if (qu.id === clickedQuestion.id) {
-          console.log("Updating Question", qu.id)
+          //console.log("Updating Question", qu.id);
           return {
             ...qu,
-            options: qu.options.map(option => {
+            options: qu.options.map((option) => {
               return {
                 ...option,
                 isChecked: option.id === clickedOption.id
-              }
+              };
             })
-          }
+          };
         } else {
           return qu;
         }
-      })
-      console.log("New Questions State", newQuestions)
-      return newQuestions;
-    })
-    
+      });
+      //console.log("New Questions State", newQuestionsData);
+      return newQuestionsData;
+    });
   }
 
   /*App UI*/

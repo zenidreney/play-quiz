@@ -1,5 +1,7 @@
+import { clsx } from "clsx";
+
 function Game(props) {
-    //console.log(props)
+    //console.log(props);
 
     const questionsArray = props.questionsData;
 
@@ -12,13 +14,14 @@ function Game(props) {
                 <div className="option-btn-container">
                     {" "}
                     {qu.options.map((option) => {
+                        //console.log(option);
+                        const className = clsx("option-btn", option.isChecked && "checked");
                         return (
-                            <button 
+                            <button
                                 key={option.id}
                                 id={option.id}
-                                onClick={props.handleOptionBtn} 
-                                className="option-btn"
-                                >
+                                onClick={props.handleOptionBtn}
+                                className={className}>
                                 {option.text}
                             </button>
                         );
