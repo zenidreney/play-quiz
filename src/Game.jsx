@@ -31,7 +31,23 @@ function Game(props) {
         );
     });
 
-    return <section className="game">{questionElements} </section>;
+    return (
+        <section className="game">
+            {questionElements}
+            {!props.isGameChecked ? (
+                <button className="btn check-btn" onClick={props.handleCheckAnswers}>
+                    Check Answers
+                </button>
+            ) : (
+                <>
+                    <p>You have {props.correctCount} / 5 correct answers</p>
+                    <button className="btn check-btn" onClick={props.newGame}>
+                        New Game
+                    </button>
+                </>
+            )}
+        </section>
+    );
 }
 
 export default Game;

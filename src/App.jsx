@@ -13,16 +13,20 @@ function App() {
   /*State Variables*/
 
   const [isGameOn, setIsGameOn] = useState(false);
+  const [isGameChecked, setIsGameChecked] = useState(false);
   const [questionsData, setQuestionsData] = useState([]);
+  const [correctCount, setCorrectCount] = useState("");
 
-  /*Reset game*/
+  /*Start Reset Game*/
 
   function startGame() {
     setIsGameOn(true);
     getQuestions();
+    setCorrectCount("");
+    setIsGameChecked(false);
   }
 
-  /*Get Questions Utility*/
+  /*Get Questions from API with event handler based on user click*/
 
   function getQuestions() {
     fetch("https://opentdb.com/api.php?amount=5")
@@ -48,13 +52,14 @@ function App() {
         setQuestionsData(decodedQuestions);
       });
   }
+  
+  /*Logic to choose from provided options*/
 
   function handleOptionBtn(e) {
     const clickedQuestion = questionsData.find((qu) => {
       return qu.options.some((option) => option.id === e.target.id);
     });
     const clickedOption = clickedQuestion.options.find((option) => option.id === e.target.id);
-
     //console.log(e.target.id, clickedQuestion.id, clickedOption.id)
 
     setQuestionsData((prev) => {
@@ -78,6 +83,29 @@ function App() {
       return newQuestionsData;
     });
   }
+  
+  /*Logic to check the correct answers*/
+  
+  function handleCheckAnswers() {
+    console.log("Checking")
+    const correctAnswers = questionsData.map(qu => {
+     return qu.options.some(option => {
+        return option.isChecked && option.isCorrect
+      })
+    })
+    
+    
+    const correctAnswersLength = questionsData.filter(qu => {
+     return qu.options.some(option => {
+        return option.isChecked && option.isCorrect
+      })
+    }).length
+    
+    console.log(correctAnswers, correctAnswersLength)
+    
+    setCorrectCount(correctAnswersLength)
+    setIsGameChecked(true)
+  }
 
   /*App UI*/
 
@@ -88,8 +116,15 @@ function App() {
       {!isGameOn ? (
         <Welcome gameOn={startGame} />
       ) : (
-        <Game questionsData={questionsData} handleOptionBtn={handleOptionBtn} />
+        <Game 
+          questionsData={questionsData} 
+          handleOptionBtn={handleOptionBtn} 
+          handleCheckAnswers={handleCheckAnswers}
+          isGameChecked={isGameChecked}
+          correctCount={correctCount}
+          newGame={startGame} />
       )}
+      
       <div className="blob bottom-blob"></div>
     </main>
   );
