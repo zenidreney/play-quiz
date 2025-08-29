@@ -95,9 +95,10 @@ main {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    height: 100svh;
+    min-height: 100svh;
     max-width: 600px;
     margin: 0 auto;
+    padding-block: 1em;
     /*max-width: 400px;*/
 }
 
