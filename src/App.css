@@ -44,7 +44,8 @@ main {
     border-radius: 15px;
 }
 
-.check-btn {
+.check-btn,
+.new-btn {
     align-self: center;
     border-radius: 10px;
     font-weight: 600;
@@ -63,10 +64,28 @@ main {
     background-color: #f5f7fb;
 }
 
-.checked.checked {
-    background-color: #d6dbf5;
+.checked,
+.correct,
+.incorrect {
     border: none;
     opacity: 1;
+    
+}
+
+.checked.checked {
+    background-color: #d6dbf5;
+}
+
+.correct.correct {
+    background-color: #94D7A2;
+}
+
+.incorrect.incorrect {
+    background-color: #F8BCBC;
+}
+
+.transparent.transparent {
+    opacity: 0.5;
 }
 
 /*Containers*/
@@ -82,13 +101,8 @@ main {
     /*max-width: 400px;*/
 }
 
-
 .welcome {
     align-items: center;
-}
-
-.game {
-    align-items: flex-start;
 }
 
 .question-container {
@@ -100,7 +114,7 @@ main {
 .question-container > p {
     font-weight: 700;
     font-style: Bold;
-    font-size: 1rem;
+    font-size: 1.1rem;
     line-height: 100%;
 }
 
@@ -112,4 +126,16 @@ main {
     margin-bottom: 0.815em;
 }
 
+.new-game-container {
+    display: flex;
+    width: auto;
+    justify-content: space-evenly;
+    align-items: center;
+}
 
+.new-game-container > p {
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 1rem;
+    line-height: 100%;
+}

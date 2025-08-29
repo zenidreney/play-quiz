@@ -1,12 +1,9 @@
 import { useState } from "react";
-
 import Welcome from "./Welcome";
 import Game from "./Game";
 import { shuffle } from "./utils";
-
 import { nanoid } from "nanoid";
 import he from "he";
-
 import "./App.css";
 
 function App() {
@@ -15,7 +12,7 @@ function App() {
   const [isGameOn, setIsGameOn] = useState(false);
   const [isGameChecked, setIsGameChecked] = useState(false);
   const [questionsData, setQuestionsData] = useState([]);
-  const [correctCount, setCorrectCount] = useState("");
+  const [correctCount, setCorrectCount] = useState(null);
 
   /*Start Reset Game*/
 
@@ -35,12 +32,10 @@ function App() {
         const questionsDataArray = data.results;
         const decodedQuestions = questionsDataArray.map((qu) => {
           const options = [qu.correct_answer, ...qu.incorrect_answers];
-
           const optionObjects = options.map((option) => {
             return { id: nanoid(), text: he.decode(option), isCorrect: option === qu.correct_answer, isChecked: false };
           });
           const shuffledOptionObjects = shuffle(optionObjects);
-
           //console.log(shuffledOptionObjects);
 
           return {
@@ -52,7 +47,7 @@ function App() {
         setQuestionsData(decodedQuestions);
       });
   }
-  
+
   /*Logic to choose from provided options*/
 
   function handleOptionBtn(e) {
@@ -83,28 +78,20 @@ function App() {
       return newQuestionsData;
     });
   }
-  
+
   /*Logic to check the correct answers*/
-  
+
   function handleCheckAnswers() {
-    console.log("Checking")
-    const correctAnswers = questionsData.map(qu => {
-     return qu.options.some(option => {
-        return option.isChecked && option.isCorrect
-      })
-    })
-    
-    
-    const correctAnswersLength = questionsData.filter(qu => {
-     return qu.options.some(option => {
-        return option.isChecked && option.isCorrect
-      })
-    }).length
-    
-    console.log(correctAnswers, correctAnswersLength)
-    
-    setCorrectCount(correctAnswersLength)
-    setIsGameChecked(true)
+    console.log("Checking");
+    const correctAnswersLength = questionsData.filter((qu) => {
+      return qu.options.some((option) => {
+        return option.isChecked && option.isCorrect;
+      });
+    }).length;
+    console.log(correctAnswersLength);
+
+    setCorrectCount(correctAnswersLength);
+    setIsGameChecked(true);
   }
 
   /*App UI*/
@@ -116,15 +103,16 @@ function App() {
       {!isGameOn ? (
         <Welcome gameOn={startGame} />
       ) : (
-        <Game 
-          questionsData={questionsData} 
-          handleOptionBtn={handleOptionBtn} 
+        <Game
+          questionsData={questionsData}
+          handleOptionBtn={handleOptionBtn}
           handleCheckAnswers={handleCheckAnswers}
           isGameChecked={isGameChecked}
           correctCount={correctCount}
-          newGame={startGame} />
+          newGame={startGame}
+        />
       )}
-      
+
       <div className="blob bottom-blob"></div>
     </main>
   );

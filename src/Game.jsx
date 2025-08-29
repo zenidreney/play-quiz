@@ -1,7 +1,7 @@
 import { clsx } from "clsx";
 
 function Game(props) {
-    //console.log(props);
+    console.log(props);
 
     const questionsArray = props.questionsData;
 
@@ -15,13 +15,22 @@ function Game(props) {
                     {" "}
                     {qu.options.map((option) => {
                         //console.log(option);
-                        const className = clsx("option-btn", option.isChecked && "checked");
+                        const className = clsx(
+                            "option-btn",
+                            !props.isGameChecked && option.isChecked && "checked",
+                            props.isGameChecked && option.isCorrect && "correct",
+                            props.isGameChecked && option.isChecked && !option.isCorrect && "incorrect",
+                            props.isGameChecked && !option.isCorrect && "transparent"
+                        );
+                        
                         return (
                             <button
                                 key={option.id}
                                 id={option.id}
                                 onClick={props.handleOptionBtn}
-                                className={className}>
+                                className={className}
+                                aria-pressed={option.isChecked}
+                                >
                                 {option.text}
                             </button>
                         );
@@ -39,12 +48,12 @@ function Game(props) {
                     Check Answers
                 </button>
             ) : (
-                <>
+                <div className="new-game-container">
                     <p>You have {props.correctCount} / 5 correct answers</p>
-                    <button className="btn check-btn" onClick={props.newGame}>
+                    <button className="btn new-btn" onClick={props.newGame}>
                         New Game
                     </button>
-                </>
+                </div>
             )}
         </section>
     );
